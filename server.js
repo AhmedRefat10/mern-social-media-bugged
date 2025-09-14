@@ -12,7 +12,7 @@ const corsOptions = {
 
 const app = express();
 
-app.use(express.json())
+
 app.use('/uploads', express.static('uploads')) // Serve uploaded images
 app.options("*" , cors(corsOptions));
 app.use(cors(corsOptions));
@@ -49,10 +49,7 @@ mongoose.connect(URI, {
     useFindAndModify:false,
     useNewUrlParser:true,
     useUnifiedTopology:true
-}, err => {
-    if(err) throw err;
-    console.log("Database Connected!!")
-})
+
 
 const port = process.env.PORT || 8080;
 http.listen(port, () => {
